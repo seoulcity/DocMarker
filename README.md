@@ -147,7 +147,7 @@ Everything stays on your computer.
 ## Development
 
 ```bash
-node --test test/
+node --test
 claude plugin validate --strict .
 ```
 
