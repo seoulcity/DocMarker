@@ -1,0 +1,45 @@
+{
+  "name": "marginalia",
+  "displayName": "Marginalia",
+  "version": "0.5.3",
+  "description": "A Claude plugin for Zotero. Search, cite and annotate your Zotero desktop library: find passages in PDFs and highlight them, add notes, tags and items. Runs locally against Zotero's local API; every change needs your approval in Zotero. Independent project, not affiliated with Zotero.",
+  "author": {
+    "name": "seoulcity",
+    "url": "https://github.com/seoulcity"
+  },
+  "homepage": "https://github.com/seoulcity/marginalia-zotero",
+  "repository": "https://github.com/seoulcity/marginalia-zotero",
+  "license": "AGPL-3.0-or-later",
+  "keywords": [
+    "zotero",
+    "research",
+    "pdf",
+    "highlight",
+    "annotations",
+    "citations",
+    "references",
+    "papers"
+  ],
+  "userConfig": {
+    "allow_writes": {
+      "type": "boolean",
+      "title": "Allow changes to your Zotero library",
+      "description": "When off, Marginalia only reads and searches. When on, each change still needs your approval in a Zotero dialog (Zotero 10 or later).",
+      "default": true
+    },
+    "auto_launch": {
+      "type": "boolean",
+      "title": "Start Zotero automatically",
+      "description": "If Zotero is not running when Claude needs it, start the Zotero app in the background.",
+      "default": true
+    }
+  },
+  "icon": ".claude-plugin/icon.png",
+  "network": {
+    "hosts": [
+      "127.0.0.1",
+      "localhost"
+    ]
+  },
+  "privacyPolicyUrl": "https://github.com/seoulcity/marginalia-zotero/blob/main/PRIVACY.md"
+}

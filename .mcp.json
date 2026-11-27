@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "zotero": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/server/index.mjs"
+      ],
+      "env": {
+        "MARGINALIA_ALLOW_WRITES": "${user_config.allow_writes}",
+        "MARGINALIA_AUTO_LAUNCH": "${user_config.auto_launch}"
+      }
+    }
+  }
+}

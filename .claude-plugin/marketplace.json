@@ -1,0 +1,17 @@
+{
+  "name": "marginalia",
+  "owner": {
+    "name": "seoulcity",
+    "url": "https://github.com/seoulcity"
+  },
+  "plugins": [
+    {
+      "name": "marginalia",
+      "source": "./",
+      "description": "A Claude plugin for Zotero. Search, cite and annotate your Zotero desktop library: find passages in PDFs and highlight them, add notes, tags and items. Runs locally against Zotero's local API; every change needs your approval in Zotero. Independent project, not affiliated with Zotero."
+    }
+  ],
+  "metadata": {
+    "description": "Marginalia: a Claude plugin for Zotero. Search, cite and annotate your local Zotero library."
+  }
+}
