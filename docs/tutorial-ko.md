@@ -113,27 +113,32 @@ Claude가 Zotero에 접근하려면 이 설정이 켜져 있어야 합니다.
 ### 2-4. Claude 데스크톱 앱 준비
 
 1. https://claude.ai/download 에서 데스크톱 앱을 설치하고 로그인합니다.
-2. 왼쪽 위에서 **Code** 탭을 엽니다.
-3. 새 세션을 시작합니다. 작업 폴더를 물으면 아무 폴더(예: 문서 폴더)나 골라도 됩니다.
+2. 왼쪽 위의 **`</>` 아이콘**(Code)을 누릅니다. 바로 옆 말풍선 아이콘은 일반 채팅이라 플러그인이 동작하지 않습니다.
+3. 입력창 아래가 **This computer**(이 컴퓨터)인지 확인합니다. 클라우드 환경에서는 내 컴퓨터의 Zotero에 닿을 수 없습니다.
+4. 작업 폴더를 물으면 아무 폴더(예: 문서 폴더)나 골라도 됩니다.
 
-![Claude 데스크톱 앱의 Code 탭](images/04-claude-code-tab.png)
+![왼쪽 위 </> 아이콘으로 Code 화면 열기](images/04-claude-code-tab.png)
 
 ### 2-5. 플러그인 설치
 
 **방법 A — Claude 플러그인 목록에서 (등재 후, 가장 쉬움)**
 
-1. Code 탭 입력창 옆의 **+** 버튼 → **Add plugins**(또는 Plugins → Browse plugins)를 누릅니다.
-2. 검색창에 `Marginalia`를 입력하고 **Marginalia**를 고릅니다.
+1. 입력창 왼쪽의 **+** 버튼 → **Plugins** → **Search plugins**에서 `Marginalia`를 검색합니다.
+   (왼쪽 사이드바의 **Plugins**에서 찾아도 됩니다. **Manage plugins**는 설치된 플러그인을 관리하는 곳입니다.)
+2. **Marginalia**를 골라 설치합니다.
 3. 설치 범위를 물으면 **나(사용자) 전용**을 고릅니다.
 
 또는 웹에서 https://claude.ai/customize/plugins 에 들어가 Marginalia를 추가해도 됩니다.
 
-![+ 버튼 → Add plugins](images/05-add-plugins-menu.png)
-![플러그인 목록에서 Marginalia 선택](images/06-plugin-browser-marginalia.png)
+![+ 버튼 → Plugins 메뉴](images/05-add-plugins-menu.png)
+<!-- TODO after directory listing: images/06-plugin-browser-marginalia.png -->
 
 **방법 B — GitHub에서 바로 (목록에 아직 없을 때)**
 
-Code 탭의 입력창에 아래를 그대로 붙여 넣고 보냅니다.
+Claude **입력창**("Describe a task or ask a question")에 아래를 그대로 붙여 넣고 보냅니다.
+
+> ⚠️ 터미널(zsh, PowerShell)에 입력하면 `no such file or directory: /plugin` 같은 오류가 납니다.
+> `/`로 시작하는 명령은 Claude 입력창 전용입니다. 터미널에서는 아래 회색 상자의 `claude plugin …`을 씁니다.
 
 ```text
 /plugin install marginalia --marketplace seoulcity/marginalia-zotero
@@ -225,6 +230,8 @@ Claude가 어떤 문장을 칠할지 먼저 말해 주고, 그다음 **Zotero �
    부탁하면 허락 한 번으로 끝납니다(하이라이트 여러 개, 태그·컬렉션·휴지통 최대 50개).
 4. **"Always Allow"를 눌렀다면** 작업 후 Zotero 설정 → 고급 → **Clear Write Authorizations**로
    해제하세요.
+
+   ![Zotero 설정 > 고급 > Clear Write Authorizations](images/12-clear-write-authorizations.png)
 5. **하이라이트는 글자를 선택할 수 있는 PDF만** 됩니다. 스캔한 이미지 PDF는 안 됩니다.
    새로 넣은 PDF는 **Zotero에서 한 번 열어야** 하이라이트할 수 있습니다.
 6. **지우는 기능은 휴지통으로만** 옮깁니다. 잘못 지웠다면 Zotero의 휴지통에서 되살리면 됩니다.
@@ -256,7 +263,7 @@ Claude가 어떤 문장을 칠할지 먼저 말해 주고, 그다음 **Zotero �
 
 ## 6. 업데이트와 삭제
 
-- **업데이트:** Code 탭 **+ → Plugins → Manage plugins**에서 Marginalia를 업데이트합니다.
+- **업데이트:** Code 화면(`</>`)의 **+ → Plugins → Manage plugins**에서 Marginalia를 업데이트합니다.
   터미널을 쓸 수 있다면 `claude plugin update marginalia@marginalia`도 됩니다. 그다음 새 세션을 엽니다.
 - **삭제:** 같은 화면에서 Uninstall을 누릅니다. Zotero 라이브러리는 그대로 남습니다.
 - **허락 기록 지우기:** Zotero 설정 → 고급 → Clear Write Authorizations.
