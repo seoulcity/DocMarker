@@ -12,7 +12,7 @@ test('status explains how to turn on the local API', async () => {
   await new Promise((r) => srv.listen(0, '127.0.0.1', r));
   try {
     const out = await new Promise((resolve) => {
-      const p = spawn(process.execPath, [SERVER], { env: { ...process.env, ZOTERO_LOCAL_API: `http://127.0.0.1:${srv.address().port}/api`, DOCMARKER_AUTO_LAUNCH: 'false' } });
+      const p = spawn(process.execPath, [SERVER], { env: { ...process.env, ZOTERO_LOCAL_API: `http://127.0.0.1:${srv.address().port}/api`, CLAUDE_PLUGIN_OPTION_AUTO_LAUNCH: 'false' } });
       let buf = ''; p.stdout.on('data', (d) => { buf += d; }); p.on('close', () => resolve(buf));
       p.stdin.end([{ jsonrpc: '2.0', id: 0, method: 'initialize', params: {} }, { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'zotero_status', arguments: {} } }].map((m) => JSON.stringify(m)).join('\n') + '\n');
     });

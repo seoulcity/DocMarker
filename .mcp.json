@@ -6,8 +6,8 @@
         "${CLAUDE_PLUGIN_ROOT}/server/index.mjs"
       ],
       "env": {
-        "DOCMARKER_ALLOW_WRITES": "${user_config.allow_writes}",
-        "DOCMARKER_AUTO_LAUNCH": "${user_config.auto_launch}"
+        "CLAUDE_PLUGIN_OPTION_ALLOW_WRITES": "${user_config.allow_writes}",
+        "CLAUDE_PLUGIN_OPTION_AUTO_LAUNCH": "${user_config.auto_launch}"
       }
     }
   }

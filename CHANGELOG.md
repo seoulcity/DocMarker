@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.5 — 2026-11-27
+
+- Plugin directory checks: removed the `network` field from `plugin.json`; the two settings now
+  reach the server as `CLAUDE_PLUGIN_OPTION_ALLOW_WRITES` and `CLAUDE_PLUGIN_OPTION_AUTO_LAUNCH`;
+  screenshots re-saved without metadata. No change in behavior.
+
 ## 0.5.4 — 2026-11-27
 
 - Renamed from Marginalia to **DocMarker** (plugin id `docmarker`, repository

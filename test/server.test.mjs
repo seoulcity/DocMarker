@@ -34,7 +34,7 @@ test('lists all tools with MCP annotations', () => {
 test('read-only mode hides and refuses write tools', () => {
   const { out } = rpc([init, { method: 'tools/list' },
     { method: 'tools/call', params: { name: 'zotero_add_tags', arguments: { keys: ['ABCD1234'], tags: ['x'] } } }],
-  { DOCMARKER_ALLOW_WRITES: 'false' });
+  { CLAUDE_PLUGIN_OPTION_ALLOW_WRITES: 'false' });
   assert.ok(out[1].result.tools.every((t) => t.annotations.readOnlyHint));
   assert.equal(out[2].result.isError, true);
   assert.match(out[2].result.content[0].text, /read-only/);
@@ -60,7 +60,7 @@ test('unknown tool is a JSON-RPC error', () => {
 test('auto-launch off: clear message when Zotero is not reachable', () => {
   // port 9 (discard) on loopback is closed on normal machines
   const { out } = rpc([init, { method: 'tools/call', params: { name: 'zotero_status', arguments: {} } }],
-    { ZOTERO_LOCAL_API: 'http://127.0.0.1:9/api', DOCMARKER_AUTO_LAUNCH: 'false' });
+    { ZOTERO_LOCAL_API: 'http://127.0.0.1:9/api', CLAUDE_PLUGIN_OPTION_AUTO_LAUNCH: 'false' });
   const r = JSON.parse(out[1].result.content[0].text); // the setup check reports instead of failing
   assert.equal(r.ready, false);
   assert.match(r.checks[0].detail, /automatic start is turned off/);
@@ -70,7 +70,7 @@ test('auto-launch off: clear message when Zotero is not reachable', () => {
 test('import refuses hidden, relative and unsupported files before writing anything', () => {
   const { out } = rpc([init, { method: 'tools/call', params: { name: 'zotero_import_files', arguments: {
     paths: [`${process.env.HOME}/.ssh/config`, 'relative.pdf', '/etc/hosts'], collection: 'ABCD2345' } } }],
-  { ZOTERO_LOCAL_API: 'http://127.0.0.1:9/api', DOCMARKER_AUTO_LAUNCH: 'false' });
+  { ZOTERO_LOCAL_API: 'http://127.0.0.1:9/api', CLAUDE_PLUGIN_OPTION_AUTO_LAUNCH: 'false' });
   const r = JSON.parse(out[1].result.content[0].text);
   assert.deepEqual(r.imported, []);
   assert.equal(r.failed.length, 3);
