@@ -7,7 +7,7 @@ library, read abstracts, notes and PDF text, format citations, and — with your
 add items, notes, tags and PDF annotations. Its main trick: ask Claude to find passages in your
 PDFs and it highlights them exactly where they are, the same way you would in Zotero's reader.
 
-> DocMarker is an independent project of Booksso Inc. ([docmarker.org](https://docmarker.org)). It is not affiliated with, endorsed by, or sponsored by
+> DocMarker is an independent project of Books.so Inc. ([docmarker.org](https://docmarker.org)). It is not affiliated with, endorsed by, or sponsored by
 > Zotero or the Corporation for Digital Scholarship. Zotero is a registered trademark of the
 > Corporation for Digital Scholarship.
 

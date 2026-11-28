@@ -1,7 +1,7 @@
 # Privacy
 
 DocMarker is a plugin for Claude that works with the Zotero desktop app. It has a small server that runs on your own computer.
-DocMarker is made and operated by Booksso Inc. (https://docmarker.org/company).
+DocMarker is made and operated by Books.so Inc. (https://docmarker.org/company).
 
 ## What DocMarker collects
 

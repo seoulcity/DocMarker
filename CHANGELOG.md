@@ -1,8 +1,12 @@
 # Changelog
 
+## 0.5.9 — 2026-11-27
+
+- Publisher name corrected to the registered English name, Books.so Inc.
+
 ## 0.5.8 — 2026-11-27
 
-- Publisher is now Booksso Inc.; the home page and privacy policy links point to
+- Publisher is now Books.so Inc.; the home page and privacy policy links point to
   https://docmarker.org. No change in behavior.
 
 ## 0.5.7 — 2026-11-27
