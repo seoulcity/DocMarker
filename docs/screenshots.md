@@ -1,6 +1,6 @@
 # Screenshot shot list (for docs/tutorial.md)
 
-Save each image as PNG in `docs/images/` with the file name below. Keep every image under
+Save each image as PNG in the website repository (`img/`, served at https://docmarker.org/img/) with the file name below. Keep every image under
 1 MB and about 1600 px wide (2x retina is fine, then downscale). Crop to the relevant window.
 
 **Privacy:** use a demo Zotero library (open-access papers only) or blur titles, notes, your name,
