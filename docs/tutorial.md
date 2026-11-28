@@ -75,7 +75,7 @@ Claude can reach Zotero only when this setting is on.
    **"Allow other applications on this computer to communicate with Zotero"**.
 4. Right below it you should now see `Available at http://localhost:23119/api/`. That means it worked.
 
-![Zotero Settings, Advanced: Allow other applications is checked](images/02-zotero-allow-apps.png)
+![Zotero Settings, Advanced: Allow other applications is checked](https://docmarker.org/img/02-zotero-allow-apps.png)
 
 ### 2-3. Install Node.js
 
@@ -110,7 +110,7 @@ at https://nodejs.org.
    Zotero on your computer.
 4. If it asks for a working folder, any folder is fine (for example, Documents).
 
-![Opening the Code tab with the </> icon at the top left](images/04-claude-code-tab.png)
+![Opening the Code tab with the </> icon at the top left](https://docmarker.org/img/04-claude-code-tab.png)
 
 ### 2-5. Install the plugin
 
@@ -122,7 +122,7 @@ at https://nodejs.org.
 2. Choose **DocMarker** and install it.
 3. If it asks for the install scope, choose **only for me (user)**.
 
-![The + button, then the Plugins menu](images/05-add-plugins-menu.png)
+![The + button, then the Plugins menu](https://docmarker.org/img/05-add-plugins-menu.png)
 
 **Option B: straight from GitHub (while it is not yet listed)**
 
@@ -222,7 +222,7 @@ Put the week5 PDFs in my Downloads folder into 26 Fall/Design of Learning Enviro
 4. **If you chose "Always Allow"**, turn it off after the work: Zotero Settings → Advanced →
    **Clear Write Authorizations**.
 
-   ![Zotero Settings, Advanced: Clear Write Authorizations](images/12-clear-write-authorizations.png)
+   ![Zotero Settings, Advanced: Clear Write Authorizations](https://docmarker.org/img/12-clear-write-authorizations.png)
 5. **Highlighting works only in PDFs whose text you can select.** Scanned image PDFs do not work.
    A newly added PDF must be **opened once in Zotero** before it can be highlighted.
 6. **Removing only moves things to the trash.** If something was removed by mistake, restore it

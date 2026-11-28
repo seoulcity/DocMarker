@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.7 — 2026-11-27
+
+- Tutorial screenshots moved out of the plugin to https://docmarker.org/img/ (the plugin directory's
+  scanner kept flagging random bytes inside the image files). No change in behavior.
+
 ## 0.5.6 — 2026-11-27
 
 - The step-by-step tutorial is now in English (`docs/tutorial.md`, replacing `docs/tutorial-ko.md`).
