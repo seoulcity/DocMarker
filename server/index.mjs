@@ -551,7 +551,7 @@ rl.on('line', async (line) => {
   const { id, method, params } = msg;
   if (id === undefined) return; // notification
   try {
-    if (method === 'initialize') send({ id, result: { protocolVersion: params?.protocolVersion || '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'docmarker', version: '0.5.5' } } });
+    if (method === 'initialize') send({ id, result: { protocolVersion: params?.protocolVersion || '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'docmarker', version: '0.5.6' } } });
     else if (method === 'ping') send({ id, result: {} });
     else if (method === 'tools/list') send({ id, result: { tools: TOOLS.filter((t) => ALLOW_WRITES || !isWriteTool(t.name)).map(({ run, ...t }) => ({ ...t, annotations: annotationsFor(t.name) })) } });
     else if (method === 'tools/call') {

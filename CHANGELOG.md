@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.6 — 2026-11-27
+
+- The step-by-step tutorial is now in English (`docs/tutorial.md`, replacing `docs/tutorial-ko.md`).
+  It uses the two-step install (`marketplace add`, then `install docmarker@docmarker`) and shows
+  only the screenshots that exist.
+
 ## 0.5.5 — 2026-11-27
 
 - Plugin directory checks: removed the `network` field from `plugin.json`; the two settings now

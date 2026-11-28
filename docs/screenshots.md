@@ -1,4 +1,4 @@
-# Screenshot shot list (for docs/tutorial-ko.md)
+# Screenshot shot list (for docs/tutorial.md)
 
 Save each image as PNG in `docs/images/` with the file name below. Keep every image under
 1 MB and about 1600 px wide (2x retina is fine, then downscale). Crop to the relevant window.
@@ -18,9 +18,9 @@ email, file paths with your user name, and the Claude sidebar history. No real A
 | 4 | `04-claude-code-tab.png` ✅ | Claude desktop app | Code tab selected, new session prompt box empty | box on "Code" tab |
 | 5 | `05-add-plugins-menu.png` ✅ | Claude desktop app | "+" → Plugins submenu (Search plugins / Manage plugins) | box on "+" and Plugins |
 | 6 | `06-plugin-browser-docmarker.png` | Claude plugin browser | Search "DocMarker", plugin card with Install | box on Install (only after directory listing) |
-| 6b | `06b-plugin-install-command.png` | Claude Code tab | `/plugin install docmarker --marketplace seoulcity/DocMarker` typed, and the confirmation prompt | box on confirm |
+| 6b | `06b-plugin-install-command.png` | Claude Code tab | `/plugin marketplace add seoulcity/DocMarker` then `/plugin install docmarker@docmarker` typed, and the confirmation prompt | box on confirm |
 | 7 | `07-plugin-settings.png` | Claude | The plugin settings prompt with "Allow changes…" and "Start Zotero automatically" | none |
-| 8 | `08-status-ready.png` | Claude Code tab | Reply to "Zotero 연결됐는지 확인해줘" showing all checks passed | none |
+| 8 | `08-status-ready.png` | Claude Code tab | Reply to "Is Zotero connected?" showing all checks passed | none |
 | 8b | `08b-status-local-api-off.png` | Claude Code tab | Same request with the Zotero setting off: Claude explaining the fix steps | box on the fix steps |
 | 9 | `09-zotero-approval-dialog.png` | Zotero | Local API authorization dialog naming "Claude (DocMarker plugin)" with Allow / Always Allow / Deny | label each button (1 Allow, 2 Always Allow, 3 Deny) |
 | 10 | `10-highlight-result.png` | Zotero reader | The highlighted sentence from section 3-2 | arrow to highlight |
@@ -34,10 +34,9 @@ These UI labels in the tutorial come from documentation, not from screens we hav
 Correct the tutorial text if the screen says something else:
 
 - ~~Claude desktop app plugin menu wording~~ — verified: "+" → Plugins → Search plugins / Manage plugins; sidebar "Plugins"; Code view is the `</>` icon.
-- Whether `/plugin install … --marketplace …` works in the desktop app's input box (typing it in a shell fails with `no such file or directory: /plugin`).
+- Whether `/plugin marketplace add …` and `/plugin install …` work in the desktop app's input box (typing it in a shell fails with `no such file or directory: /plugin`).
 - How the plugin settings (`userConfig`) prompt looks in the desktop app, and when it appears.
 - Zotero: where "Check for Updates…" is on macOS (Help menu or Zotero menu).
-- Zotero in Korean: the exact Korean labels for Settings, Advanced, Miscellaneous and the checkbox.
 - Windows: whether a restart of the Claude app is needed after installing Node.js.
 
 ✅ = captured. Zotero shots are cropped to the Settings window so the library behind it is not shown.

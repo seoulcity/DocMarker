@@ -11,8 +11,8 @@ PDFs and it highlights them exactly where they are, the same way you would in Zo
 > Zotero or the Corporation for Digital Scholarship. Zotero is a registered trademark of the
 > Corporation for Digital Scholarship.
 
-**New here?** Step-by-step setup guide for macOS, Windows and Linux (Korean):
-[docs/tutorial-ko.md](docs/tutorial-ko.md). After installing, just ask Claude "Is Zotero connected?":
+**New here?** Step-by-step setup guide for macOS, Windows and Linux:
+[docs/tutorial.md](docs/tutorial.md). After installing, just ask Claude "Is Zotero connected?":
 it checks your setup and tells you what to click if something is missing.
 
 ## What you can ask

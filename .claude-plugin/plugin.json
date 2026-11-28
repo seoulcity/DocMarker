@@ -1,7 +1,7 @@
 {
   "name": "docmarker",
   "displayName": "DocMarker",
-  "version": "0.5.5",
+  "version": "0.5.6",
   "description": "A plugin that lets Claude search, cite and annotate the reference library on your computer: find passages in PDFs and highlight them, add notes, tags and items. Works with the Zotero desktop app through its local API; every change needs your approval in Zotero. Independent project, not affiliated with Zotero.",
   "author": {
     "name": "seoulcity",
