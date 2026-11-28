@@ -21,7 +21,7 @@ const SCOPE = process.env.ZOTERO_SCOPE || 'users/0'; // or groups/<id>
   if (!/^(users\/\d+|groups\/\d+)$/.test(SCOPE)) { process.stderr.write(`Invalid ZOTERO_SCOPE=${SCOPE}\n`); process.exit(1); }
 }
 // Read-only mode (userConfig allow_writes=false): write tools are hidden and refused.
-const ALLOW_WRITES = !/^(false|0|no|off)$/i.test(String(process.env.MARGINALIA_ALLOW_WRITES ?? 'true').trim());
+const ALLOW_WRITES = !/^(false|0|no|off)$/i.test(String(process.env.DOCMARKER_ALLOW_WRITES ?? 'true').trim());
 const H = { 'Zotero-API-Version': '3' };
 
 async function z(path, params = {}, raw = false) {
@@ -39,7 +39,7 @@ async function z(path, params = {}, raw = false) {
 // ---------- write support (Zotero 10+) ----------
 // Zotero shows its own Allow / Always Allow / Deny dialog for each authorization request.
 import { randomBytes } from 'node:crypto';
-const APP_NAME = process.env.ZOTERO_APP_NAME || 'Claude (Marginalia plugin)';
+const APP_NAME = process.env.ZOTERO_APP_NAME || 'Claude (DocMarker plugin)';
 let serverId = null;
 let writeKey = null;
 
@@ -298,7 +298,7 @@ const TOOLS = [
       const major = parseInt(version, 10);
       const canWrite = !!res.headers.get('zotero-server-id');
       add('Zotero version', major >= 7, `Zotero ${version}.`, ['Update Zotero: Help → "Check for Updates…", or download the latest version from https://www.zotero.org/download/.']);
-      add('Changes allowed by Zotero', canWrite || !ALLOW_WRITES, canWrite ? 'This Zotero version accepts changes (each one needs your approval in Zotero).' : (ALLOW_WRITES ? 'This Zotero version is read-only for other apps: searching and reading work, but adding notes, tags, highlights or files needs Zotero 10 or later.' : 'Read-only mode is on in Marginalia\'s settings.'),
+      add('Changes allowed by Zotero', canWrite || !ALLOW_WRITES, canWrite ? 'This Zotero version accepts changes (each one needs your approval in Zotero).' : (ALLOW_WRITES ? 'This Zotero version is read-only for other apps: searching and reading work, but adding notes, tags, highlights or files needs Zotero 10 or later.' : 'Read-only mode is on in DocMarker\'s settings.'),
         ['Update Zotero to version 10 or later (Help → "Check for Updates…") to let Claude add notes, tags, highlights and files.']);
       try {
         const col = await zList(`${SCOPE}/collections`, {}, { limit: 1 });
@@ -308,7 +308,7 @@ const TOOLS = [
       try { loadZoteroSDTModule(); add('Reading-mode text (for highlighting)', true, 'Available. A PDF must have been opened in Zotero once before its text can be highlighted.'); }
       catch (e) { add('Reading-mode text (for highlighting)', false, e.message, ['Update Zotero to the latest version. Everything except highlighting text still works.']); }
       const required = ['Zotero app running', 'Local API enabled', 'Zotero version', 'Library access'];
-      return { ready: checks.filter((c) => required.includes(c.check)).every((c) => c.ok), os: os_, zoteroVersion: version, settings: { allow_writes: ALLOW_WRITES, auto_launch: !/^(false|0|no|off)$/i.test(String(process.env.MARGINALIA_AUTO_LAUNCH ?? 'true').trim()) }, checks };
+      return { ready: checks.filter((c) => required.includes(c.check)).every((c) => c.ok), os: os_, zoteroVersion: version, settings: { allow_writes: ALLOW_WRITES, auto_launch: !/^(false|0|no|off)$/i.test(String(process.env.DOCMARKER_AUTO_LAUNCH ?? 'true').trim()) }, checks };
     } },
   { name: 'zotero_search', description: 'Search top-level items. q matches title/creator/year; qmode "everything" also searches full text and notes. Paged: if nextStart is not null, call again with start=nextStart to get the rest.',
     inputSchema: { type: 'object', properties: { q: { type: 'string' }, qmode: { enum: ['titleCreatorYear', 'everything'] }, tag: { type: 'string' }, itemType: { type: 'string', description: 'e.g. journalArticle, book' }, sort: { enum: ['dateAdded', 'dateModified', 'title', 'creator', 'date'] }, direction: { enum: ['asc', 'desc'] }, ...pageProps(25, 100) } },
@@ -551,7 +551,7 @@ rl.on('line', async (line) => {
   const { id, method, params } = msg;
   if (id === undefined) return; // notification
   try {
-    if (method === 'initialize') send({ id, result: { protocolVersion: params?.protocolVersion || '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'marginalia', version: '0.5.3' } } });
+    if (method === 'initialize') send({ id, result: { protocolVersion: params?.protocolVersion || '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'docmarker', version: '0.5.4' } } });
     else if (method === 'ping') send({ id, result: {} });
     else if (method === 'tools/list') send({ id, result: { tools: TOOLS.filter((t) => ALLOW_WRITES || !isWriteTool(t.name)).map(({ run, ...t }) => ({ ...t, annotations: annotationsFor(t.name) })) } });
     else if (method === 'tools/call') {
@@ -559,7 +559,7 @@ rl.on('line', async (line) => {
       if (!t) return send({ id, error: { code: -32602, message: `Unknown tool ${params.name}` } });
       try {
         const isWrite = isWriteTool(t.name);
-        if (isWrite && !ALLOW_WRITES) throw new Error('Marginalia is in read-only mode (allow_writes is off), so nothing was changed.');
+        if (isWrite && !ALLOW_WRITES) throw new Error('DocMarker is in read-only mode (allow_writes is off), so nothing was changed.');
         validateArgs(params.arguments || {});
         const out = isWrite ? await (writeChain = writeChain.catch(() => {}).then(() => t.run(params.arguments || {}))) : await t.run(params.arguments || {});
         send({ id, result: { content: [{ type: 'text', text: typeof out === 'string' ? out : JSON.stringify(out) }] } });

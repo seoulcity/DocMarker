@@ -1,9 +1,9 @@
-# Marginalia 시작하기 (처음 쓰는 분을 위한 안내)
+# DocMarker 시작하기 (처음 쓰는 분을 위한 안내)
 
 이 안내는 컴퓨터에 익숙하지 않은 분도 따라 할 수 있도록 썼습니다. 순서대로 한 번만 하면 되고,
 보통 20~30분 걸립니다.
 
-> Marginalia는 Zotero와 제휴하지 않은 독립 프로젝트입니다. Zotero는 Corporation for Digital
+> DocMarker는 Zotero와 제휴하지 않은 독립 프로젝트입니다. Zotero는 Corporation for Digital
 > Scholarship의 등록 상표입니다.
 
 ## 이걸로 할 수 있는 것
@@ -123,15 +123,15 @@ Claude가 Zotero에 접근하려면 이 설정이 켜져 있어야 합니다.
 
 **방법 A — Claude 플러그인 목록에서 (등재 후, 가장 쉬움)**
 
-1. 입력창 왼쪽의 **+** 버튼 → **Plugins** → **Search plugins**에서 `Marginalia`를 검색합니다.
+1. 입력창 왼쪽의 **+** 버튼 → **Plugins** → **Search plugins**에서 `DocMarker`를 검색합니다.
    (왼쪽 사이드바의 **Plugins**에서 찾아도 됩니다. **Manage plugins**는 설치된 플러그인을 관리하는 곳입니다.)
-2. **Marginalia**를 골라 설치합니다.
+2. **DocMarker**를 골라 설치합니다.
 3. 설치 범위를 물으면 **나(사용자) 전용**을 고릅니다.
 
-또는 웹에서 https://claude.ai/customize/plugins 에 들어가 Marginalia를 추가해도 됩니다.
+또는 웹에서 https://claude.ai/customize/plugins 에 들어가 DocMarker를 추가해도 됩니다.
 
 ![+ 버튼 → Plugins 메뉴](images/05-add-plugins-menu.png)
-<!-- TODO after directory listing: images/06-plugin-browser-marginalia.png -->
+<!-- TODO after directory listing: images/06-plugin-browser-docmarker.png -->
 
 **방법 B — GitHub에서 바로 (목록에 아직 없을 때)**
 
@@ -141,7 +141,7 @@ Claude **입력창**("Describe a task or ask a question")에 아래를 그대로
 > `/`로 시작하는 명령은 Claude 입력창 전용입니다. 터미널에서는 아래 회색 상자의 `claude plugin …`을 씁니다.
 
 ```text
-/plugin install marginalia --marketplace seoulcity/marginalia-zotero
+/plugin install docmarker --marketplace seoulcity/DocMarker
 ```
 
 추가해도 되는지 물으면 확인을 누르고, 설치 범위는 **나(사용자) 전용**을 고릅니다.
@@ -149,7 +149,7 @@ Claude **입력창**("Describe a task or ask a question")에 아래를 그대로
 > 이 방법이 안 되면 터미널에서 아래 명령을 실행해도 됩니다(Claude Code가 터미널에 설치된 경우).
 >
 > ```bash
-> claude plugin install marginalia --marketplace seoulcity/marginalia-zotero
+> claude plugin install docmarker --marketplace seoulcity/DocMarker
 > ```
 
 ### 2-6. 설정 두 가지
@@ -263,9 +263,9 @@ Claude가 어떤 문장을 칠할지 먼저 말해 주고, 그다음 **Zotero �
 
 ## 6. 업데이트와 삭제
 
-- **업데이트:** Code 화면(`</>`)의 **+ → Plugins → Manage plugins**에서 Marginalia를 업데이트합니다.
-  터미널을 쓸 수 있다면 `claude plugin update marginalia@marginalia`도 됩니다. 그다음 새 세션을 엽니다.
+- **업데이트:** Code 화면(`</>`)의 **+ → Plugins → Manage plugins**에서 DocMarker를 업데이트합니다.
+  터미널을 쓸 수 있다면 `claude plugin update docmarker@docmarker`도 됩니다. 그다음 새 세션을 엽니다.
 - **삭제:** 같은 화면에서 Uninstall을 누릅니다. Zotero 라이브러리는 그대로 남습니다.
 - **허락 기록 지우기:** Zotero 설정 → 고급 → Clear Write Authorizations.
 
-질문이나 오류 제보: https://github.com/seoulcity/marginalia-zotero/issues
+질문이나 오류 제보: https://github.com/seoulcity/DocMarker/issues

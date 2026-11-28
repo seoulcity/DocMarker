@@ -1,11 +1,11 @@
 // Starts the Zotero desktop app when it is not running, then waits until its local server answers.
-// Uses execFile/spawn with fixed arguments (no shell). Disable with MARGINALIA_AUTO_LAUNCH=false.
+// Uses execFile/spawn with fixed arguments (no shell). Disable with DOCMARKER_AUTO_LAUNCH=false.
 import { execFile, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-const AUTO_LAUNCH = !/^(false|0|no|off)$/i.test(String(process.env.MARGINALIA_AUTO_LAUNCH ?? 'true').trim());
+const AUTO_LAUNCH = !/^(false|0|no|off)$/i.test(String(process.env.DOCMARKER_AUTO_LAUNCH ?? 'true').trim());
 const WAIT_MS = 90_000;
 
 function isConnectionError(e) {

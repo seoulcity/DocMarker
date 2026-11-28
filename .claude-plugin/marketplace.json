@@ -1,17 +1,17 @@
 {
-  "name": "marginalia",
+  "name": "docmarker",
   "owner": {
     "name": "seoulcity",
     "url": "https://github.com/seoulcity"
   },
   "plugins": [
     {
-      "name": "marginalia",
+      "name": "docmarker",
       "source": "./",
-      "description": "A Claude plugin for Zotero. Search, cite and annotate your Zotero desktop library: find passages in PDFs and highlight them, add notes, tags and items. Runs locally against Zotero's local API; every change needs your approval in Zotero. Independent project, not affiliated with Zotero."
+      "description": "A plugin that lets Claude search, cite and annotate the reference library on your computer: find passages in PDFs and highlight them, add notes, tags and items. Works with the Zotero desktop app through its local API; every change needs your approval in Zotero. Independent project, not affiliated with Zotero."
     }
   ],
   "metadata": {
-    "description": "Marginalia: a Claude plugin for Zotero. Search, cite and annotate your local Zotero library."
+    "description": "DocMarker: a plugin that lets Claude search, cite and annotate your local reference library. Works with the Zotero desktop app."
   }
 }

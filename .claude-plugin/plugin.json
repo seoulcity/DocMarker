@@ -1,14 +1,14 @@
 {
-  "name": "marginalia",
-  "displayName": "Marginalia",
-  "version": "0.5.3",
-  "description": "A Claude plugin for Zotero. Search, cite and annotate your Zotero desktop library: find passages in PDFs and highlight them, add notes, tags and items. Runs locally against Zotero's local API; every change needs your approval in Zotero. Independent project, not affiliated with Zotero.",
+  "name": "docmarker",
+  "displayName": "DocMarker",
+  "version": "0.5.4",
+  "description": "A plugin that lets Claude search, cite and annotate the reference library on your computer: find passages in PDFs and highlight them, add notes, tags and items. Works with the Zotero desktop app through its local API; every change needs your approval in Zotero. Independent project, not affiliated with Zotero.",
   "author": {
     "name": "seoulcity",
     "url": "https://github.com/seoulcity"
   },
-  "homepage": "https://github.com/seoulcity/marginalia-zotero",
-  "repository": "https://github.com/seoulcity/marginalia-zotero",
+  "homepage": "https://github.com/seoulcity/DocMarker",
+  "repository": "https://github.com/seoulcity/DocMarker",
   "license": "AGPL-3.0-or-later",
   "keywords": [
     "zotero",
@@ -24,7 +24,7 @@
     "allow_writes": {
       "type": "boolean",
       "title": "Allow changes to your Zotero library",
-      "description": "When off, Marginalia only reads and searches. When on, each change still needs your approval in a Zotero dialog (Zotero 10 or later).",
+      "description": "When off, DocMarker only reads and searches. When on, each change still needs your approval in a Zotero dialog (Zotero 10 or later).",
       "default": true
     },
     "auto_launch": {
@@ -41,5 +41,5 @@
       "localhost"
     ]
   },
-  "privacyPolicyUrl": "https://github.com/seoulcity/marginalia-zotero/blob/main/PRIVACY.md"
+  "privacyPolicyUrl": "https://github.com/seoulcity/DocMarker/blob/main/PRIVACY.md"
 }

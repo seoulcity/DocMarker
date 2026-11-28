@@ -1,13 +1,13 @@
-# Marginalia
+# DocMarker
 
-*A Claude plugin for Zotero.*
+*A plugin that lets Claude work with your reference library.*
 
-Marginalia lets Claude work with the Zotero library on your own computer. Claude can search your
+DocMarker lets Claude work with the Zotero library on your own computer. Claude can search your
 library, read abstracts, notes and PDF text, format citations, and — with your approval in Zotero —
 add items, notes, tags and PDF annotations. Its main trick: ask Claude to find passages in your
 PDFs and it highlights them exactly where they are, the same way you would in Zotero's reader.
 
-> Marginalia is an independent project. It is not affiliated with, endorsed by, or sponsored by
+> DocMarker is an independent project. It is not affiliated with, endorsed by, or sponsored by
 > Zotero or the Corporation for Digital Scholarship. Zotero is a registered trademark of the
 > Corporation for Digital Scholarship.
 
@@ -29,7 +29,7 @@ it checks your setup and tells you what to click if something is missing.
 
 ## Requirements
 
-- The Zotero desktop app on the same computer. If it isn't running, Marginalia starts it in the
+- The Zotero desktop app on the same computer. If it isn't running, DocMarker starts it in the
   background (turn this off with `auto_launch`).
   - Reading and searching: Zotero 7 or later.
   - Changes (items, notes, tags, annotations, highlights): Zotero 10 or later.
@@ -45,8 +45,8 @@ it checks your setup and tells you what to click if something is missing.
 In a terminal:
 
 ```bash
-claude plugin marketplace add seoulcity/marginalia-zotero
-claude plugin install marginalia@marginalia
+claude plugin marketplace add seoulcity/DocMarker
+claude plugin install docmarker@docmarker
 ```
 
 Then start a new Claude session and ask "Is Zotero connected?".
@@ -64,19 +64,19 @@ automatically), `ZOTERO_DATA_DIR` (your Zotero data folder, default `~/Zotero`; 
 
 ## How changes are approved
 
-Zotero itself guards every change. The first time Marginalia wants to write, Zotero shows a
-dialog naming "Claude (Marginalia plugin)" with **Allow**, **Always Allow** and **Deny**.
+Zotero itself guards every change. The first time DocMarker wants to write, Zotero shows a
+dialog naming "Claude (DocMarker plugin)" with **Allow**, **Always Allow** and **Deny**.
 
 - **Allow** approves one change. We recommend this.
 - **Always Allow** approves all future changes from any app using that key, without asking. You can
   revoke it in Zotero: Settings → Advanced → **Clear Write Authorizations**.
 - **Deny** changes nothing.
 
-Before asking, Marginalia brings the Zotero window to the front so you can see the dialog.
+Before asking, DocMarker brings the Zotero window to the front so you can see the dialog.
 
 Several highlights for one PDF are sent as a single change, so you approve them once. Tagging,
 adding to a collection or trashing up to 50 items at a time also needs only one approval.
-Marginalia never deletes permanently: removal moves items to Zotero's Trash.
+DocMarker never deletes permanently: removal moves items to Zotero's Trash.
 
 ## Tools
 
@@ -122,7 +122,7 @@ Everything stays on your computer.
     to find where text is on the page.
   - Two pieces of Zotero's own code inside your installed Zotero app (`app/omni.ja`): the
     reading-mode module (`resource/document-worker/structured-document-text.js`) and the
-    text-position decoder section of Zotero's PDF reader (`resource/reader/reader.js`). Marginalia
+    text-position decoder section of Zotero's PDF reader (`resource/reader/reader.js`). DocMarker
     loads and runs them from your Zotero installation instead of shipping a copy of Zotero's code.
 - **Reads files you ask it to import** (only ordinary document and image types, never hidden files)
   and sends them to Zotero on `127.0.0.1`.
