@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.8 — 2026-11-27
+
+- Publisher is now Booksso Inc.; the home page and privacy policy links point to
+  https://docmarker.org. No change in behavior.
+
 ## 0.5.7 — 2026-11-27
 
 - Tutorial screenshots moved out of the plugin to https://docmarker.org/img/ (the plugin directory's

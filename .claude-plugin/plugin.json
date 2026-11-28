@@ -1,13 +1,13 @@
 {
   "name": "docmarker",
   "displayName": "DocMarker",
-  "version": "0.5.7",
+  "version": "0.5.8",
   "description": "A plugin that lets Claude search, cite and annotate the reference library on your computer: find passages in PDFs and highlight them, add notes, tags and items. Works with the Zotero desktop app through its local API; every change needs your approval in Zotero. Independent project, not affiliated with Zotero.",
   "author": {
-    "name": "seoulcity",
-    "url": "https://github.com/seoulcity"
+    "name": "Booksso Inc.",
+    "url": "https://docmarker.org/company"
   },
-  "homepage": "https://github.com/seoulcity/DocMarker",
+  "homepage": "https://docmarker.org",
   "repository": "https://github.com/seoulcity/DocMarker",
   "license": "AGPL-3.0-or-later",
   "keywords": [
@@ -35,5 +35,5 @@
     }
   },
   "icon": ".claude-plugin/icon.png",
-  "privacyPolicyUrl": "https://github.com/seoulcity/DocMarker/blob/main/PRIVACY.md"
+  "privacyPolicyUrl": "https://docmarker.org/privacy"
 }
