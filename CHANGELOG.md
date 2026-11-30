@@ -29,8 +29,8 @@
 ## 0.5.4 — 2026-11-27
 
 - Renamed from Marginalia to **DocMarker** (plugin id `docmarker`, repository
-  `seoulcity/DocMarker`). Environment variables are now `DOCMARKER_*`. If you installed
-  `marginalia`, uninstall it and install `docmarker`.
+  `seoulcity/DocMarker`). Environment variables were renamed `DOCMARKER_*` (replaced in 0.5.5
+  by `CLAUDE_PLUGIN_OPTION_*`). If you installed `marginalia`, uninstall it and install `docmarker`.
 - DocMarker is now described as a plugin for Claude that works with the Zotero desktop app,
   instead of "a Claude plugin for Zotero".
 - No other change in behavior.
