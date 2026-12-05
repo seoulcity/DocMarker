@@ -74,6 +74,16 @@ export function bringZoteroToFront() {
   return new Promise((resolve) => execFile('/usr/bin/open', ['-a', lc.args[lc.args.length - 1]], () => resolve()));
 }
 
+// Zotero answers an authorization request at once when the user chose "Always Allow", and only
+// shows its dialog otherwise. So raise Zotero only when the request is still waiting after a short
+// delay — i.e. a dialog is on screen — instead of stealing focus for every change.
+export const DIALOG_WAIT_MS = 1500;
+export async function raiseIfWaiting(request, { waitMs = DIALOG_WAIT_MS, raise = bringZoteroToFront } = {}) {
+  let done = false;
+  const timer = setTimeout(() => { if (!done) Promise.resolve(raise()).catch(() => {}); }, waitMs);
+  try { return await request; } finally { done = true; clearTimeout(timer); }
+}
+
 let launching = null;
 export let launchedByUs = false;
 

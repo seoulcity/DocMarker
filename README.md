@@ -72,7 +72,9 @@ dialog naming "Claude (DocMarker plugin)" with **Allow**, **Always Allow** and *
   revoke it in Zotero: Settings → Advanced → **Clear Write Authorizations**.
 - **Deny** changes nothing.
 
-Before asking, DocMarker brings the Zotero window to the front so you can see the dialog.
+When Zotero's dialog is waiting for you, DocMarker brings the Zotero window to the front so you can
+see it. Other actions (searching, reading, highlighting, importing, or changes you already approved
+with **Always Allow**) leave the window you are working in alone.
 
 Several highlights for one PDF are sent as a single change, so you approve them once. Tagging,
 adding to a collection or trashing up to 50 items at a time also needs only one approval.
@@ -114,7 +116,7 @@ Everything stays on your computer.
 
 - **Runs** `node server/index.mjs` from this plugin, as a local MCP server.
 - **Starts Zotero** when it isn't running (`open -g -a Zotero` on macOS, `zotero.exe` on Windows,
-  `zotero` on Linux), and brings it to the front before an approval dialog (macOS).
+  `zotero` on Linux), and brings it to the front only while an approval dialog is waiting (macOS).
 - **Connects** only to Zotero's local API at `http://127.0.0.1:23119/api` (no internet access, no
   other hosts).
 - **Reads files** on disk:

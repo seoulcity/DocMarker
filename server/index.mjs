@@ -4,7 +4,7 @@ import readline from 'node:readline';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadSDT, findText, findTextPage } from './sdt-locate.mjs';
-import { zfetch, bringZoteroToFront } from './zotero-launch.mjs';
+import { zfetch, raiseIfWaiting } from './zotero-launch.mjs';
 import { loadZoteroSDTModule } from './zotero-runtime.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -55,13 +55,13 @@ async function getServerId() {
 
 async function authorize() {
   const sid = await getServerId();
-  await bringZoteroToFront(); // the approval dialog appears in Zotero
   let res;
   try {
-  res = await zfetch(BASE, BASE + '/local/authorize', {
+  // Brings Zotero to the front only if its approval dialog is actually waiting (not with "Always Allow").
+  res = await raiseIfWaiting(zfetch(BASE, BASE + '/local/authorize', {
     method: 'POST', headers: { ...H, 'Content-Type': 'application/json', 'Zotero-Server-ID': sid },
     body: JSON.stringify({ appName: APP_NAME }), timeoutMs: 180000, // waits for the user to click in Zotero
-  });
+  }));
   } catch (e) {
     if (e?.name === 'TimeoutError' || /aborted due to timeout/i.test(e?.message)) throw new Error('No answer in Zotero\'s approval dialog within 3 minutes, so nothing was changed. Look for the dialog in the Zotero window and try again.');
     throw e;

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.10 — 2026-12-06
+
+- Zotero no longer jumps to the front for every change. DocMarker raises it only when Zotero's
+  approval dialog is actually waiting (no answer within 1.5 seconds); with **Always Allow**, or for
+  reading, searching and other actions, the window you are working in keeps focus (macOS).
+
 ## 0.5.9 — 2026-11-27
 
 - Publisher name corrected to the registered English name, Books.so Inc.
